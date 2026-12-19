@@ -1,0 +1,22 @@
+# Local MySQL for development: docker compose up -d --wait
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: products-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: eCommerceProducts
+    ports:
+      - "3306:3306"
+    volumes:
+      - products-mysql-data:/var/lib/mysql
+    # Lets "docker compose up --wait" return only once MySQL accepts connections.
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot", "--silent"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+volumes:
+  products-mysql-data:

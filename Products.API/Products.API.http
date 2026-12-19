@@ -1,0 +1,48 @@
+@host = http://localhost:5177
+@productId = 8f3c6b1e-2a4d-4c1f-9b7e-1d2a3c4b5e6f
+
+### Get all products
+GET {{host}}/api/products
+
+### Get product by id
+GET {{host}}/api/products/search/product-id/{{productId}}
+
+### Search products by name or category ("contains")
+GET {{host}}/api/products/products/search/elec
+
+### Add product
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "productName": "Wireless Mouse",
+  "category": "Electronics",
+  "unitPrice": 29.99,
+  "quantityInStock": 150
+}
+
+### Add invalid product (400)
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "productName": "",
+  "category": "Electronics",
+  "unitPrice": -5,
+  "quantityInStock": 10
+}
+
+### Update product
+PUT {{host}}/api/products
+Content-Type: application/json
+
+{
+  "productID": "{{productId}}",
+  "productName": "Laptop Pro",
+  "category": "Electronics",
+  "unitPrice": 1499.99,
+  "quantityInStock": 20
+}
+
+### Delete product
+DELETE {{host}}/api/products/{{productId}}
