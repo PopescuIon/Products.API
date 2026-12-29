@@ -7,10 +7,7 @@ using DataAccessLayer;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("MySQLConnection")
-    ?? throw new InvalidOperationException("Connection string 'MySQLConnection' is not configured.");
-
-builder.Services.AddDataAccessLayer(connectionString);
+builder.Services.AddDataAccessLayer(builder.Configuration);
 builder.Services.AddBusinessLogicLayer();
 builder.Services.AddApiLayer();
 
@@ -22,6 +19,10 @@ builder.Services.AddCors(options =>
         .AllowAnyHeader()
         .AllowAnyMethod()
         .WithExposedHeaders("Location")));   // lets the frontend read the URL of a newly created product
+
+// Authentication and authorization services, required by UseAuthentication()/UseAuthorization() below.
+builder.Services.AddAuthentication();
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
@@ -39,6 +40,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseCors(AngularCorsPolicy);
+
+// Auth must run after CORS and before the endpoints are mapped.
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapProductAPIEndpoints();
 
 app.Run();

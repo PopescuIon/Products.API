@@ -1,5 +1,5 @@
 @host = http://localhost:5177
-@productId = 8f3c6b1e-2a4d-4c1f-9b7e-1d2a3c4b5e6f
+@productId = 10d7b110-ecdb-4921-85a4-58a5d1b32bf4
 
 ### Get all products
 GET {{host}}/api/products
@@ -38,9 +38,9 @@ Content-Type: application/json
 
 {
   "productID": "{{productId}}",
-  "productName": "Laptop Pro",
+  "productName": "PlayStation 5 Pro",
   "category": "Electronics",
-  "unitPrice": 1499.99,
+  "unitPrice": 699.99,
   "quantityInStock": 20
 }
 

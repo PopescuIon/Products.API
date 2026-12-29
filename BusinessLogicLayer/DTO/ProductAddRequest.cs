@@ -1,3 +1,5 @@
+using BusinessLogicLayer.Enums;
+
 namespace BusinessLogicLayer.DTO;
 
-public record ProductAddRequest(string ProductName, string Category, double? UnitPrice, int? QuantityInStock);
+public record ProductAddRequest(string ProductName, CategoryOptions? Category, double? UnitPrice, int? QuantityInStock);
