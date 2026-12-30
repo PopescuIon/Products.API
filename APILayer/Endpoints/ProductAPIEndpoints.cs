@@ -30,8 +30,8 @@ public static class ProductAPIEndpoints
             .WithName("GetProductById")
             .WithSummary("Retrieve a product by ID.");
 
-        // GET /api/products/products/search/{searchString}
-        products.MapGet("/products/search/{searchString}", async (string searchString, IProductsService service, CancellationToken ct) =>
+        // GET /api/products/search/{searchString}
+        products.MapGet("/search/{searchString}", async (string searchString, IProductsService service, CancellationToken ct) =>
                 {
                     // Case-insensitive "contains" match on product name or category.
                     var term = searchString.Trim().ToLower();
@@ -64,8 +64,9 @@ public static class ProductAPIEndpoints
 
         // DELETE /api/products/{productId}
         products.MapDelete("/{productId:guid}",
-                async Task<Results<NoContent, NotFound>> (Guid productId, IProductsService service, CancellationToken ct) =>
-                    await service.DeleteProduct(productId, ct) ? TypedResults.NoContent() : TypedResults.NotFound())
+                // Returns true in the body: the Angular frontend checks it before going back to the product list.
+                async Task<Results<Ok<bool>, NotFound>> (Guid productId, IProductsService service, CancellationToken ct) =>
+                    await service.DeleteProduct(productId, ct) ? TypedResults.Ok(true) : TypedResults.NotFound())
             .WithName("DeleteProduct")
             .WithSummary("Delete a product by ID.");
 

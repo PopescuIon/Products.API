@@ -8,7 +8,7 @@ GET {{host}}/api/products
 GET {{host}}/api/products/search/product-id/{{productId}}
 
 ### Search products by name or category ("contains")
-GET {{host}}/api/products/products/search/elec
+GET {{host}}/api/products/search/elec
 
 ### Add product
 POST {{host}}/api/products

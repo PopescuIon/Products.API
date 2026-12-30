@@ -118,10 +118,10 @@ The password is stored in plain text, which is acceptable for local development 
 |---|---|---|---|
 | `GET` | `/api/products` | Retrieve all products. | 200 |
 | `GET` | `/api/products/search/product-id/{productId}` | Retrieve a product by ID. | 200, 404 |
-| `GET` | `/api/products/products/search/{searchString}` | Products whose name or category contains the search string (case-insensitive). | 200 |
+| `GET` | `/api/products/search/{searchString}` | Products whose name or category contains the search string (case-insensitive). | 200 |
 | `POST` | `/api/products` | Add a new product. | 201 (with `Location` header), 400 |
 | `PUT` | `/api/products` | Update an existing product. The ID is sent in the body. | 200, 400, 404 |
-| `DELETE` | `/api/products/{productId}` | Delete a product by ID. | 204, 404 |
+| `DELETE` | `/api/products/{productId}` | Delete a product by ID. Returns `true`. | 200, 404 |
 
 ### Examples
 
